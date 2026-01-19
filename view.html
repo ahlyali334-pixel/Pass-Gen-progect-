@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>PassGen | عرض البطاقة</title>
+    
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2092/2092663.png" type="image/x-icon">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #4a90e2; --dark: #1a1a2e; --card: #16213e; --text: #ffffff; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--dark); color: var(--text); margin: 0; text-align: center; }
+        .navbar { background: var(--card); padding: 1rem; display: flex; justify-content: space-around; border-bottom: 1px solid #2e3a59; }
+        .navbar a { color: white; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .navbar a:hover { color: var(--primary); }
+        .container { max-width: 800px; margin: 40px auto; padding: 30px; background: var(--card); border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        textarea { width: 100%; height: 150px; background: #0f172a; color: #2ecc71; border: 1px solid #2e3a59; border-radius: 8px; padding: 10px; font-family: monospace; box-sizing: border-box; resize: vertical; }
+        #output { display: grid; gap: 5px; margin-top: 20px; background: white; padding: 15px; border-radius: 10px; }
+        .cell { background: #e3f2fd; color: #333; padding: 8px; font-weight: bold; border-radius: 4px; border: 1px solid #d1e9ff; }
+        .btn { background: var(--primary); color: white; padding: 12px 30px; margin-top: 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn:hover { background: #357abd; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html">الرئيسية</a>
+        <a href="generator.html">المولد</a>
+        <a href="how_it_works.html">كيف يعمل؟</a>
+        <a href="view.html" style="color:var(--primary)">عرض بطاقة</a>
+        <a href="about.html">حول المشروع</a>
+    </nav>
+    <div class="container">
+        <h1><i class="fas fa-eye"></i> عرض بطاقة سابقة</h1>
+        <p>قم بلصق محتوى ملف النص المحفوظ هنا لإعادة رسم الشبكة كجدول:</p>
+        <textarea id="input" placeholder="انسخ محتوى ملف txt هنا..."></textarea>
+        <button class="btn" onclick="render()">
+            <i class="fas fa-th"></i> رسم الشبكة الآن
+        </button>
+        <div id="output"></div>
+    </div>
+    <script>
+        function render() {
+            const val = document.getElementById('input').value.trim();
+            if(!val) { alert("من فضلك الصق البيانات أولاً"); return; }
+            
+            const rows = val.split('\n');
+            const grid = document.getElementById('output');
+            grid.innerHTML = "";
+            const cols = rows[0].trim().split(/\s+/).length;
+            grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            rows.forEach(row => {
+                row.trim().split(/\s+/).forEach(char => {
+                    const cell = document.createElement("div");
+                    cell.className = "cell";
+                    cell.textContent = char;
+                    grid.appendChild(cell);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
